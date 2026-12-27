@@ -3,69 +3,77 @@
 
   <br />
 
-  <strong>팀 소개와 모집 화면, 그리고 개발 학습 기록을 하나의 정적 웹사이트로.</strong>
-
   <p>
     <a href="./index.html"><img src="https://img.shields.io/badge/MAIN-PORTFOLIO-292D2B?style=for-the-badge" alt="메인 페이지 코드" /></a>
-    <a href="./club/index.html"><img src="https://img.shields.io/badge/CLUB-RECRUITMENT-D95048?style=for-the-badge" alt="동아리 소개 페이지 코드" /></a>
+    <a href="./club/index.html"><img src="https://img.shields.io/badge/CLUB-RECRUITMENT-D95048?style=for-the-badge" alt="동아리 모집 페이지 코드" /></a>
     <a href="./study/index.html"><img src="https://img.shields.io/badge/STUDY-ARCHIVE-292D2B?style=for-the-badge" alt="학습 아카이브 코드" /></a>
   </p>
 
   <p>
     <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
     <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
-    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-    <img src="https://img.shields.io/badge/Static%20Site-555555?style=flat-square" alt="정적 사이트" />
+    <img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="Vanilla JavaScript" />
+    <img src="https://img.shields.io/badge/Static%20Site-No%20Build-555555?style=flat-square" alt="빌드 없는 정적 사이트" />
+    <img src="https://img.shields.io/badge/Responsive-768px-2E8B57?style=flat-square" alt="반응형 레이아웃" />
   </p>
 </div>
+
+# 대학 동아리 모집 웹사이트 · Club Recruitment Web Page
+
+**대학 동아리 모집(club recruitment) 페이지**와 팀 소개 포트폴리오, 개발 **학습 아카이브(Study Archive)**를 한 저장소에 담은 정적 웹사이트입니다. HTML, CSS, Vanilla JavaScript만으로 만들었고 프레임워크나 빌드 단계가 없습니다.
 
 ---
 
 ## Overview
 
-**Club Recruitment**는 팀/동아리 소개 및 채용 UI를 실험한 웹 페이지와, 별도로 제작한 **Study Archive**를 하나의 저장소로 정리한 프런트엔드 프로젝트입니다.
+| | 동아리 모집 · 포트폴리오 | Study Archive |
+| :--- | :--- | :--- |
+| 내용 | HOME, 멤버, 프로젝트, 활동, 채용(모집 분야·지원 절차·지원 폼·모집 일정) | C언어, Python, 소프트웨어영어, 기초수학 학습 글 8개 |
+| 동작 | 단일 HTML 안에서 JavaScript로 화면 전환, 다크/라이트 테마, 캔버스 파티클·타이핑 등 애니메이션 | 카테고리 버튼으로 글 카드 필터링, 최신순 정렬 |
+| 소스 | [index.html](./index.html) · [club/index.html](./club/index.html) | [study/index.html](./study/index.html) · [study/posts/](./study/posts/) |
 
-| 01 · Portfolio & Recruitment | 02 · Study Archive |
-| :--- | :--- |
-| 팀 소개, 멤버, 프로젝트, 활동, 지원 폼을 담은 단일 페이지 사이트 | C 언어·Python·개발 영어·기초 수학 학습 자료를 정리한 문서형 사이트 |
-| 다크/라이트 테마, 화면 전환, 스크롤 애니메이션 | 주제별 필터, 글 카드, 개별 학습 문서 8개 |
-| [메인 페이지 소스](./index.html) · [클럽 페이지 소스](./club/index.html) | [아카이브 소스](./study/index.html) · [글 목록](./study/posts/) |
-
-메인 페이지에서 **Study Archive — 학습 노트 보기** 링크를 누르면 학습 아카이브로 이동합니다.
+`index.html`과 `club/index.html`은 같은 페이지이며, Study Archive로 가는 링크 경로(`study/` vs `../study/`)만 다릅니다. 메인 화면의 **📚 Study Archive — 학습 노트 보기** 링크로 학습 아카이브에 들어갑니다.
 
 ## Features
 
-- **Single-page navigation** — HOME, 멤버, 프로젝트, 활동, 채용 영역을 JavaScript로 전환합니다.
-- **Theme switcher** — 다크/라이트 테마 전환 및 브라우저 내 테마 설정 저장 기능이 있습니다.
-- **Recruitment UI demo** — 지원 분야 선택과 입력 폼을 체험할 수 있습니다.
-- **Study Archive** — 4개 주제의 글 8개를 카테고리별로 탐색할 수 있습니다.
-- **No build step** — HTML/CSS/JavaScript만 사용하여 별도 프레임워크나 빌드 과정이 필요하지 않습니다.
+**동아리 모집 페이지**
 
-<details>
-<summary><strong>프로젝트 구조 펼쳐보기</strong></summary>
+- **화면 전환 내비게이션** — `showPage()`가 HOME, 멤버, 프로젝트, 활동, 채용 영역을 바꾸고 활성 메뉴를 표시한 뒤 맨 위로 스크롤합니다.
+- **모집(채용) 섹션** — 모집 분야 3개(Rookie 개발자, 디자이너, Programmer), 지원 절차 4단계(서류 제출 → 코딩 테스트 → 면접 → 합격 발표), 모집 일정표를 보여줍니다.
+- **지원 폼 데모** — 이름, 이메일, 학과 및 학년, 지원 분야, 지원 동기(필수)와 포트폴리오 URL(선택)을 입력받습니다. 제출하면 2초 뒤 확인 알림을 띄우고 폼을 초기화합니다.
+- **다크/라이트 테마** — 버튼 또는 `Alt + T`로 전환하고, 선택한 테마를 `localStorage`에 저장해 다음 방문 때 불러옵니다.
+- **키보드 단축키** — `Alt + ←` / `Alt + →`로 이전·다음 화면으로 이동합니다.
+- **애니메이션** — 로딩 화면, 스크롤 진행 바, 캔버스 파티클, 타이핑 효과, 코드 에디터 모양 UI, 기술 스택 진행 바, `IntersectionObserver` 기반 숫자 카운트, 클릭 리플 효과.
+- **반응형 레이아웃** — `max-width: 768px` 미디어 쿼리로 좁은 화면에 맞춥니다.
 
-```text
-club_recruitment/
-├── index.html               # 메인 포트폴리오·모집 데모
-├── club/
-│   └── index.html           # 별도 클럽 경로
-├── study/
-│   ├── index.html           # 학습 자료 목록
-│   ├── css/style.css
-│   ├── js/app.js
-│   └── posts/               # 학습 글 8개
-│       ├── basic-math/
-│       ├── c-language/
-│       ├── python/
-│       └── software-english/
-├── docs/
-│   └── readme-cover.svg
-└── README.md
+**Study Archive**
+
+- 전체 / C언어 / 파이썬 / 소프트웨어영어 / 기초수학 필터 버튼으로 글 카드를 거르고 날짜 최신순으로 정렬합니다.
+- 글 데이터(제목, 태그, 날짜, 요약)는 `study/js/app.js` 안의 배열에 들어 있고, 각 카드는 `study/posts/` 아래 개별 HTML 문서로 연결됩니다.
+
+## How It Fits Together
+
+```mermaid
+flowchart LR
+    V([방문자]) --> M["index.html<br/>동아리 모집 · 포트폴리오"]
+    V --> C["club/index.html<br/>같은 페이지, 경로만 다름"]
+    M -- "Study Archive 링크" --> S["study/index.html"]
+    C -- "../study/" --> S
+
+    M --> N{"showPage()"}
+    N --> H[HOME]
+    N --> MB[멤버]
+    N --> P[프로젝트]
+    N --> A[활동]
+    N --> R["채용<br/>모집 분야 · 지원 절차 · 지원 폼 · 모집 일정"]
+    R --> F["handleSubmit()<br/>알림 표시 후 폼 초기화"]
+    M -. "테마 저장" .-> LS[(localStorage 'theme')]
+
+    S --> J["study/js/app.js<br/>postsData + 카테고리 필터"]
+    J --> D["study/posts/<br/>학습 글 8개"]
 ```
 
-</details>
-
-## Getting Started
+## Quickstart
 
 ```bash
 git clone https://github.com/homesweetlove/club_recruitment.git
@@ -75,27 +83,59 @@ python -m http.server 8000
 
 | 페이지 | 로컬 주소 |
 | :--- | :--- |
-| Main | <http://localhost:8000/> |
-| Club | <http://localhost:8000/club/> |
+| 메인 (동아리 모집) | <http://localhost:8000/> |
+| Club 경로 | <http://localhost:8000/club/> |
 | Study Archive | <http://localhost:8000/study/> |
 
-Python이 없다면 VS Code Live Server 등 정적 파일 서버로도 실행할 수 있습니다.
+파일을 브라우저에서 바로 열어도 동작하지만, 정적 파일 서버로 띄우는 편을 권장합니다. Python이 없으면 VS Code Live Server 같은 도구를 써도 됩니다.
 
-## Important Notes
+## Tech Stack
+
+| 구분 | 사용 기술 |
+| :--- | :--- |
+| Markup | HTML5 (`lang="ko"`) |
+| Style | CSS3, CSS Custom Properties(`--bg-primary` 등)로 테마 전환, `@media (max-width: 768px)` |
+| Script | Vanilla JavaScript, Canvas 2D API, Intersection Observer API, `requestAnimationFrame`, `localStorage` |
+| Graphics | 인라인 SVG 애니메이션 (`<animate>`, `<animateTransform>`) |
+| Build / Backend | 없음 — 번들러, 패키지 매니저, 서버, 데이터베이스를 쓰지 않습니다 |
+
+## Repository Structure
+
+```text
+club_recruitment/
+├── index.html               # 동아리 모집 · 포트폴리오 (CSS·JS 인라인)
+├── club/
+│   └── index.html           # index.html과 동일, Study 링크만 ../study/
+├── study/
+│   ├── index.html           # 학습 글 목록 + 카테고리 필터
+│   ├── css/style.css
+│   ├── js/app.js            # 글 메타데이터, 필터, 정렬, 렌더링
+│   ├── README.md
+│   └── posts/               # 학습 글 8개
+│       ├── basic-math/      # 이진수와 비트 연산, Big O 표기법
+│       ├── c-language/      # 포인터, 동적 메모리 할당
+│       ├── python/          # 리스트 컴프리헨션, 데코레이터
+│       └── software-english/# API 문서 읽기, Git 커밋 메시지
+├── docs/
+│   └── readme-cover.svg
+└── README.md
+```
+
+## Notes
 
 > [!IMPORTANT]
-> **지원 폼은 시연용입니다.** 제출 버튼을 눌러도 브라우저에서 확인 알림만 보여주며, 서버 전송·DB 저장·이메일 발송은 이루어지지 않습니다.
+> **지원 폼은 데모입니다.** 제출해도 브라우저 알림(`지원서가 제출되었습니다! 검토 후 연락드리겠습니다.`)만 뜨고, 서버 전송·DB 저장·이메일 발송은 하지 않습니다.
 
-멤버 소개, 프로젝트 링크 및 모집 일정 등 일부 화면 콘텐츠는 예시 데이터입니다. 실제 모집·운영 정보로 사용하기 전에 별도 검증이 필요합니다.
+멤버, 프로젝트, 활동, 모집 일정 등 화면 속 내용은 예시 데이터입니다. 실제 동아리 모집에 쓰려면 내용을 바꿔야 합니다.
 
 ## Deployment
 
-GitHub Pages를 사용하려면 저장소의 **Settings → Pages**에서 `Deploy from a branch`, `main / (root)`를 선택하세요. 활성화 후 일반적인 프로젝트 페이지 주소는 아래와 같습니다.
+GitHub Pages로 배포하려면 **Settings → Pages**에서 `Deploy from a branch`, `main / (root)`를 선택합니다. 배포하면 주소는 다음과 같습니다.
 
 - Main: `https://homesweetlove.github.io/club_recruitment/`
 - Study: `https://homesweetlove.github.io/club_recruitment/study/`
 
-> GitHub Pages가 활성화되어 있다는 의미는 아닙니다. 위 주소는 배포 설정 후 사용할 수 있는 경로 안내입니다.
+> 이 주소는 배포 설정 후 쓸 수 있는 경로입니다. 현재 GitHub Pages가 켜져 있다는 뜻은 아닙니다.
 
 ---
 
